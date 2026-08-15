@@ -2,7 +2,10 @@
  * Precision Workshop style reminder: Maintain asymmetric editorial composition, graphite surfaces,
  * Rose Signal accents, Swiss-influenced micro-labels, and only purposeful cinematic motion.
  */
+import ContactMapSection from "@/components/ContactMapSection";
 import DeviceCore from "@/components/DeviceCore";
+import ReviewsSection from "@/components/ReviewsSection";
+import ShopGallery from "@/components/ShopGallery";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/contexts/ThemeContext";
 import { motion, useReducedMotion } from "framer-motion";
@@ -13,14 +16,12 @@ import {
   Check,
   ChevronRight,
   CircleGauge,
-  Clock3,
   Cpu,
   Menu,
   Moon,
   ShieldCheck,
   Smartphone,
   Sun,
-  Wrench,
   X,
   Zap,
 } from "lucide-react";
@@ -95,8 +96,8 @@ export default function Home() {
   }
 
   function inquireRepair() {
-    scrollToId("visit");
-    toast("Bring your device to Remax Rose Bank for an assessment.");
+    scrollToId("contact");
+    toast("Choose a contact route to arrange your device assessment.");
   }
 
   return (
@@ -109,11 +110,11 @@ export default function Home() {
           </button>
 
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
-            {["Services", "Accessories", "Our process", "Visit"].map((item) => (
+            {["Services", "Accessories", "Gallery", "Reviews", "Contact"].map((item) => (
               <button
                 key={item}
                 className="nav-link"
-                onClick={() => scrollToId(item === "Our process" ? "process" : item.toLowerCase())}
+                onClick={() => scrollToId(item.toLowerCase())}
               >
                 {item}
               </button>
@@ -135,8 +136,8 @@ export default function Home() {
         </div>
         {mobileOpen && (
           <div className="mobile-nav lg:hidden">
-            {["Services", "Accessories", "Our process", "Visit"].map((item) => (
-              <button key={item} onClick={() => { setMobileOpen(false); scrollToId(item === "Our process" ? "process" : item.toLowerCase()); }}>
+            {["Services", "Accessories", "Gallery", "Reviews", "Contact"].map((item) => (
+              <button key={item} onClick={() => { setMobileOpen(false); scrollToId(item.toLowerCase()); }}>
                 {item}<ChevronRight className="h-4 w-4" />
               </button>
             ))}
@@ -337,6 +338,12 @@ export default function Home() {
           </div>
         </motion.div>
       </section>
+
+      <ShopGallery />
+
+      <ReviewsSection />
+
+      <ContactMapSection />
 
       <section id="visit" className="visit-section bg-background py-24 md:py-32">
         <div className="mx-auto max-w-[1440px] px-5 md:px-8">
